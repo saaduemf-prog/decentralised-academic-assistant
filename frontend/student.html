@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="app-shell dashboard-page student-page">
+    <header class="app-header">
+      <nav class="topbar container" aria-label="Main navigation">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">DAA</span>
+          <span class="brand-text">
+            <strong>Decentralised Academic Assistant</strong>
+            <small>Blockchain-backed academic communication</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <div class="nav-links">
+            <a class="nav-link" href="./index.html">Home</a>
+            <a class="nav-link active" href="./student.html" aria-current="page">Student</a>
+            <a class="nav-link" href="./professor.html">Professor</a>
+            <a class="nav-link" href="./admin.html">Admin</a>
+          </div>
+          <span id="topbarWalletStatus" class="wallet-chip">Wallet disconnected</span>
+        </div>
+      </nav>
+      <section class="hero dashboard-hero container">
+        <div class="hero-content dashboard-hero-card">
+          <p class="eyebrow">Student workspace</p>
+          <h1 class="hero-title">Access verified academic information</h1>
+          <p class="hero-subtitle hero-copy">Ask questions, acknowledge announcements, and verify documents using blockchain-backed records.</p>
+          <div class="hero-actions" aria-label="Student workflow">
+            <span class="status-pill info">Group-filtered access</span>
+            <span class="status-pill success">Verified records</span>
+          </div>
+        </div>
+        <div class="hero-panel dashboard-feature-stack" aria-label="Student dashboard capabilities">
+          <div class="feature-card dashboard-feature-item"><span>01</span><strong>Verified announcements</strong></div>
+          <div class="feature-card dashboard-feature-item"><span>02</span><strong>AI answers with sources</strong></div>
+          <div class="feature-card dashboard-feature-item"><span>03</span><strong>On-chain acknowledgments</strong></div>
+        </div>
+      </section>
+    </header>
+
+    <main class="dashboard-grid dashboard-main-grid container student-grid">
+      <section class="card wallet-card wallet-panel main-card" aria-labelledby="wallet-title">
+        <div class="card-header">
+          <h2 id="wallet-title" class="card-title">Wallet</h2>
+          <p class="muted">Connect your MetaMask wallet to load group-specific academic records.</p>
+        </div>
+        <button id="connectWalletButton" class="btn btn-primary" type="button">Connect Wallet</button>
+        <dl class="details-list">
+          <div>
+            <dt>Address</dt>
+            <dd id="walletAddress">Not connected</dd>
+          </div>
+          <div>
+            <dt>Group</dt>
+            <dd id="studentGroup" class="role-badge muted">Not connected</dd>
+          </div>
+        </dl>
+        <p id="walletStatus" class="status"></p>
+      </section>
+
+      <section class="card feed-card main-card" aria-labelledby="announcements-title">
+        <div class="card-header section-header">
+          <div>
+            <h2 id="announcements-title" class="card-title">Announcements</h2>
+            <p class="muted">Visible announcements are filtered by your on-chain group.</p>
+          </div>
+          <button id="refreshAnnouncementsButton" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+        <div id="announcementsStatus" class="status"></div>
+        <div id="announcementsList" class="item-list"></div>
+      </section>
+
+      <section class="card assistant-card side-card chat-panel-card" aria-labelledby="assistant-title">
+        <div class="card-header section-heading">
+          <h2 id="assistant-title" class="card-title">AI Assistant</h2>
+          <p class="muted">Answers are generated only from records visible to your group.</p>
+        </div>
+        <form id="aiForm" class="form-stack">
+          <label for="questionInput">Question</label>
+          <textarea id="questionInput" class="textarea" rows="4" placeholder="When is the exam?"></textarea>
+          <button class="btn btn-primary" type="submit">Ask Assistant</button>
+        </form>
+        <div id="aiStatus" class="status"></div>
+        <div id="aiAnswer" class="chat-answer"></div>
+      </section>
+
+      <section class="card verify-card side-card" aria-labelledby="verify-title">
+        <div class="card-header section-heading">
+          <h2 id="verify-title" class="card-title">Verify Document</h2>
+          <p class="muted">Upload a file and compare its SHA-256 hash against the blockchain registry.</p>
+        </div>
+        <form id="verifyDocumentForm" class="form-stack">
+          <label for="verifyDocumentFile">Select file</label>
+          <div class="upload-zone">
+            <strong>Drop or choose a document</strong>
+            <span>SHA-256 will be compared with the blockchain registry.</span>
+            <input id="verifyDocumentFile" class="input file-input" name="file" type="file" required>
+          </div>
+          <button class="btn btn-primary" type="submit">Verify Integrity</button>
+        </form>
+        <div id="documentVerifyStatus" class="status"></div>
+        <div id="documentVerifyResult" class="result-box"></div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/student.js"></script>
+  </body>
+</html>

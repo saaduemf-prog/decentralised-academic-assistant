@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Decentralised Academic Assistant</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="home-page">
+    <header class="home-hero">
+      <nav class="home-navbar" aria-label="Main navigation">
+        <div class="home-container home-navbar-inner">
+          <a class="home-brand" href="./index.html">
+            <span class="home-brand-mark">DAA</span>
+            <span class="home-brand-text">
+              <strong>Decentralised Academic Assistant</strong>
+              <small>Blockchain-backed academic communication</small>
+            </span>
+          </a>
+          <div class="home-nav-links">
+            <a class="active" href="./index.html" aria-current="page">Home</a>
+            <a href="./student.html">Student</a>
+            <a href="./professor.html">Professor</a>
+            <a href="./admin.html">Admin</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="home-container home-hero-grid">
+        <div class="home-hero-copy">
+          <span class="home-badge">Academic Trust Layer</span>
+          <h1 class="home-title">Trustworthy academic communication powered by blockchain and AI</h1>
+          <p class="home-subtitle">
+            A decentralised academic assistant that records announcements, documents, and acknowledgments on-chain while helping students access verified information through AI.
+          </p>
+          <div class="home-actions">
+            <a class="home-btn home-btn-primary" href="./student.html">Open Student Dashboard</a>
+            <a class="home-btn home-btn-secondary" href="./professor.html">Open Professor Dashboard</a>
+            <a class="home-btn home-btn-secondary" href="./admin.html">View Admin Panel</a>
+          </div>
+        </div>
+
+        <aside class="home-workflow-card" aria-label="Verified workflow preview">
+          <div class="home-workflow-header">
+            <span></span>
+            <strong>Verified workflow</strong>
+          </div>
+          <div class="home-workflow-row">
+            <span>01</span>
+            <div>
+              <strong>Blockchain proof</strong>
+              <p>Announcement hash stored on-chain</p>
+            </div>
+          </div>
+          <div class="home-workflow-row">
+            <span>02</span>
+            <div>
+              <strong>AI assistant</strong>
+              <p>Answers from verified group records</p>
+            </div>
+          </div>
+          <div class="home-workflow-row">
+            <span>03</span>
+            <div>
+              <strong>Document verification</strong>
+              <p>SHA-256 integrity check</p>
+            </div>
+          </div>
+          <div class="home-workflow-row">
+            <span>04</span>
+            <div>
+              <strong>Student acknowledgment</strong>
+              <p>Timestamped proof of reading</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <main>
+      <section class="home-section">
+        <div class="home-container">
+          <div class="home-stats-grid">
+            <article class="home-stat-card">
+              <strong>4</strong>
+              <span>Smart contracts</span>
+            </article>
+            <article class="home-stat-card">
+              <strong>29</strong>
+              <span>Tests passing</span>
+            </article>
+            <article class="home-stat-card">
+              <strong>AI/RAG</strong>
+              <span>Verified assistant</span>
+            </article>
+            <article class="home-stat-card">
+              <strong>MF1/MF2</strong>
+              <span>Group access</span>
+            </article>
+            <article class="home-stat-card">
+              <strong>Bonus</strong>
+              <span>Telegram bot</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-container">
+          <div class="home-section-header">
+            <span class="home-badge light">Core features</span>
+            <h2>Built for verifiable academic communication</h2>
+            <p>Every student-facing answer is grounded in records filtered by role and group, while critical hashes remain auditable on-chain.</p>
+          </div>
+          <div class="home-feature-grid">
+            <article class="home-feature-card">
+              <span>01</span>
+              <h3>Immutable announcements</h3>
+              <p>Announcement hashes are stored on-chain to prove publication and integrity.</p>
+            </article>
+            <article class="home-feature-card">
+              <span>02</span>
+              <h3>Verified documents</h3>
+              <p>Files are verified using SHA-256 hashes registered on the blockchain.</p>
+            </article>
+            <article class="home-feature-card">
+              <span>03</span>
+              <h3>Student acknowledgments</h3>
+              <p>Students create timestamped proof that they have read an announcement.</p>
+            </article>
+            <article class="home-feature-card">
+              <span>04</span>
+              <h3>AI academic assistant</h3>
+              <p>Students ask natural-language questions and receive answers from verified records.</p>
+            </article>
+            <article class="home-feature-card">
+              <span>05</span>
+              <h3>Group-based access</h3>
+              <p>MF1 and MF2 students only access information intended for their group.</p>
+            </article>
+            <article class="home-feature-card">
+              <span>06</span>
+              <h3>Telegram bot extension</h3>
+              <p>A bonus interface that reuses the same backend and AI/RAG logic.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-container">
+          <div class="home-section-header">
+            <span class="home-badge light">Architecture</span>
+            <h2>A clean layered MVP architecture</h2>
+          </div>
+          <div class="home-architecture-grid">
+            <article class="home-architecture-card">
+              <strong>Frontend dashboards</strong>
+              <p>Student, professor, admin, and landing pages.</p>
+            </article>
+            <article class="home-architecture-card">
+              <strong>Node.js backend</strong>
+              <p>Express APIs coordinate storage, roles, and blockchain calls.</p>
+            </article>
+            <article class="home-architecture-card">
+              <strong>Smart contracts</strong>
+              <p>Roles, announcements, documents, and acknowledgments.</p>
+            </article>
+            <article class="home-architecture-card">
+              <strong>AI/RAG</strong>
+              <p>Answers from accessible verified academic records.</p>
+            </article>
+            <article class="home-architecture-card">
+              <strong>Telegram bot</strong>
+              <p>Optional interface using the same backend APIs.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-container">
+          <div class="home-section-header">
+            <span class="home-badge light">Actors</span>
+            <h2>Role-specific dashboards for the demo</h2>
+          </div>
+          <div class="home-actors-grid">
+            <article class="home-actor-card">
+              <h3>Professor</h3>
+              <p>Publishes announcements, uploads documents, and tracks acknowledgments.</p>
+              <a class="home-btn home-btn-card" href="./professor.html">Open Professor Dashboard</a>
+            </article>
+            <article class="home-actor-card">
+              <h3>Student</h3>
+              <p>Accesses verified information, asks AI questions, acknowledges records, and verifies documents.</p>
+              <a class="home-btn home-btn-card" href="./student.html">Open Student Dashboard</a>
+            </article>
+            <article class="home-actor-card">
+              <h3>Admin</h3>
+              <p>Audits demo roles, groups, backend health, and system status.</p>
+              <a class="home-btn home-btn-card" href="./admin.html">Open Admin Dashboard</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-container">
+          <div class="home-section-header">
+            <span class="home-badge light">Demo workflow</span>
+            <h2>A complete end-to-end presentation path</h2>
+          </div>
+          <ol class="home-timeline">
+            <li class="home-timeline-step"><span>1</span>Professor publishes an announcement</li>
+            <li class="home-timeline-step"><span>2</span>Backend calculates the hash</li>
+            <li class="home-timeline-step"><span>3</span>Blockchain stores immutable proof</li>
+            <li class="home-timeline-step"><span>4</span>Student asks the AI assistant</li>
+            <li class="home-timeline-step"><span>5</span>AI answers from accessible verified data</li>
+            <li class="home-timeline-step"><span>6</span>Student acknowledges the announcement</li>
+            <li class="home-timeline-step"><span>7</span>Professor checks acknowledgment status</li>
+            <li class="home-timeline-step"><span>8</span>Student verifies document integrity</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="home-section">
+        <div class="home-container">
+          <div class="home-cta">
+            <div>
+              <span class="home-badge light">Ready for demo</span>
+              <h2>Ready to explore the platform?</h2>
+              <p>Start the local demo through the student, professor, or admin dashboard.</p>
+            </div>
+            <div class="home-actions">
+              <a class="home-btn home-btn-primary" href="./student.html">Start as Student</a>
+              <a class="home-btn home-btn-card" href="./professor.html">Start as Professor</a>
+              <a class="home-btn home-btn-card" href="./admin.html">Open Admin Dashboard</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="home-footer">
+      <div class="home-container">Decentralised Academic Assistant — Blockchain, AI, and academic communication.</div>
+    </footer>
+  </body>
+</html>

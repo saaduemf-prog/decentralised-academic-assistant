@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professor Dashboard</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="app-shell dashboard-page">
+    <header class="app-header">
+      <nav class="topbar container" aria-label="Main navigation">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">DAA</span>
+          <span class="brand-text">
+            <strong>Decentralised Academic Assistant</strong>
+            <small>Blockchain-backed academic communication</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <div class="nav-links">
+            <a class="nav-link" href="./index.html">Home</a>
+            <a class="nav-link" href="./student.html">Student</a>
+            <a class="nav-link active" href="./professor.html" aria-current="page">Professor</a>
+            <a class="nav-link" href="./admin.html">Admin</a>
+          </div>
+          <span id="topbarWalletStatus" class="wallet-chip">Wallet disconnected</span>
+        </div>
+      </nav>
+      <section class="hero dashboard-hero container">
+        <div class="hero-content dashboard-hero-card">
+          <p class="eyebrow">Professor workspace</p>
+          <h1 class="hero-title">Publish trusted academic records</h1>
+          <p class="hero-subtitle hero-copy">Create announcements, register documents, and track student acknowledgments.</p>
+          <div class="hero-actions" aria-label="Professor workflow">
+            <span class="status-pill info">On-chain hashes</span>
+            <span class="status-pill success">Student receipts</span>
+          </div>
+        </div>
+        <div class="hero-panel dashboard-feature-stack" aria-label="Professor dashboard capabilities">
+          <div class="feature-card dashboard-feature-item"><span>01</span><strong>Hash on-chain</strong></div>
+          <div class="feature-card dashboard-feature-item"><span>02</span><strong>Group targeting</strong></div>
+          <div class="feature-card dashboard-feature-item"><span>03</span><strong>Receipt tracking</strong></div>
+        </div>
+      </section>
+    </header>
+
+    <main class="dashboard-grid dashboard-main-grid container professor-grid">
+      <section class="card wallet-card wallet-panel side-card" aria-labelledby="wallet-title">
+        <div class="card-header">
+          <h2 id="wallet-title" class="card-title">Wallet</h2>
+          <p class="muted">Use the seeded professor account for backend demo publishing.</p>
+        </div>
+        <button id="connectWalletButton" class="btn btn-primary" type="button">Connect Wallet</button>
+        <dl class="details-list">
+          <div>
+            <dt>Address</dt>
+            <dd id="walletAddress">Not connected</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd id="professorRole" class="role-badge muted">Not connected</dd>
+          </div>
+        </dl>
+        <p id="walletStatus" class="status"></p>
+      </section>
+
+      <section class="card publish-card main-card" aria-labelledby="publish-title">
+        <div class="card-header section-heading">
+          <h2 id="publish-title" class="card-title">Publish Announcement</h2>
+          <p class="muted">The backend calculates the content hash and registers it on-chain with the seeded professor key.</p>
+        </div>
+        <form id="publishAnnouncementForm" class="form-grid">
+          <div class="form-field form-field-wide">
+            <label for="announcementContent">Content</label>
+            <textarea id="announcementContent" class="textarea" rows="5" placeholder="Exam will be on June 12 at 10:00"></textarea>
+          </div>
+          <div class="form-field">
+            <label for="announcementCategory">Category</label>
+            <select id="announcementCategory" class="select">
+              <option value="exam">Exam</option>
+              <option value="deadline">Deadline</option>
+              <option value="course">Course</option>
+              <option value="general">General</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="announcementTargetGroup">Target group</label>
+            <select id="announcementTargetGroup" class="select">
+              <option value="MF1">MF1</option>
+              <option value="MF2">MF2</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Publish</button>
+        </form>
+        <div id="publishStatus" class="status"></div>
+      </section>
+
+      <section class="card upload-card main-card" aria-labelledby="document-upload-title">
+        <div class="card-header section-heading">
+          <h2 id="document-upload-title" class="card-title">Register Document</h2>
+          <p class="muted">Store the file locally and register the file hash on the blockchain.</p>
+        </div>
+        <form id="uploadDocumentForm" class="form-grid">
+          <div class="form-field">
+            <label for="documentTargetGroup">Target group</label>
+            <select id="documentTargetGroup" class="select">
+              <option value="MF1">MF1</option>
+              <option value="MF2">MF2</option>
+              <option value="all">All</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="documentFile">Document file</label>
+            <div class="upload-zone compact">
+              <strong>Select academic file</strong>
+              <span>Hash is registered on-chain.</span>
+              <input id="documentFile" class="input file-input" name="file" type="file" required>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Upload and Register</button>
+        </form>
+        <div id="uploadStatus" class="status"></div>
+      </section>
+
+      <section class="card records-card side-card" aria-labelledby="records-title">
+        <div class="card-header section-header">
+          <div>
+            <h2 id="records-title" class="card-title">Published Records</h2>
+            <p class="muted">Review announcements, documents, and acknowledgment status.</p>
+          </div>
+          <button id="refreshRecordsButton" class="btn btn-secondary" type="button">Refresh</button>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <h3>Announcements</h3>
+            <div id="announcementsList" class="item-list"></div>
+          </div>
+          <div>
+            <h3>Documents</h3>
+            <div id="documentsList" class="item-list"></div>
+          </div>
+        </div>
+
+        <div class="ack-panel">
+          <label for="ackAnnouncementSelect">Acknowledgment status</label>
+          <div class="inline-actions">
+            <select id="ackAnnouncementSelect" class="select"></select>
+            <button id="loadAcknowledgmentsButton" class="btn btn-secondary" type="button">Load Status</button>
+          </div>
+          <div id="ackStatus" class="status"></div>
+          <div id="acknowledgmentsList" class="table-wrap"></div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/professor.js"></script>
+  </body>
+</html>

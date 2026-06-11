@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body class="app-shell dashboard-page">
+    <header class="app-header">
+      <nav class="topbar container" aria-label="Main navigation">
+        <a class="brand" href="./index.html">
+          <span class="brand-mark">DAA</span>
+          <span class="brand-text">
+            <strong>Decentralised Academic Assistant</strong>
+            <small>Blockchain-backed academic communication</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <div class="nav-links">
+            <a class="nav-link" href="./index.html">Home</a>
+            <a class="nav-link" href="./student.html">Student</a>
+            <a class="nav-link" href="./professor.html">Professor</a>
+            <a class="nav-link active" href="./admin.html" aria-current="page">Admin</a>
+          </div>
+          <span id="topbarWalletStatus" class="wallet-chip">Wallet disconnected</span>
+        </div>
+      </nav>
+      <section class="hero dashboard-hero container">
+        <div class="hero-content dashboard-hero-card">
+          <p class="eyebrow">Admin workspace</p>
+          <h1 class="hero-title">Audit roles and system status</h1>
+          <p class="hero-subtitle hero-copy">Review demo accounts, roles, groups, and backend health.</p>
+          <div class="hero-actions" aria-label="Admin checks">
+            <span class="status-pill info">Hardhat local</span>
+            <span class="status-pill warning">Demo mode</span>
+          </div>
+        </div>
+        <div class="hero-panel dashboard-feature-stack" aria-label="Admin dashboard capabilities">
+          <div class="feature-card dashboard-feature-item"><span>01</span><strong>Role overview</strong></div>
+          <div class="feature-card dashboard-feature-item"><span>02</span><strong>Group mapping</strong></div>
+          <div class="feature-card dashboard-feature-item"><span>03</span><strong>Backend health</strong></div>
+        </div>
+      </section>
+    </header>
+
+    <main class="dashboard-grid dashboard-main-grid container admin-grid">
+      <section class="card wallet-card wallet-panel side-card" aria-labelledby="wallet-title">
+        <div class="card-header">
+          <h2 id="wallet-title" class="card-title">Wallet</h2>
+          <p class="muted">Admin roles are seeded through the deployment scripts for the MVP.</p>
+        </div>
+        <button id="connectWalletButton" class="btn btn-primary" type="button">Connect Wallet</button>
+        <dl class="details-list">
+          <div>
+            <dt>Address</dt>
+            <dd id="walletAddress">Not connected</dd>
+          </div>
+          <div>
+            <dt>Demo role</dt>
+            <dd id="adminRole" class="role-badge muted">Not connected</dd>
+          </div>
+        </dl>
+        <p id="walletStatus" class="status"></p>
+      </section>
+
+      <section class="card health-card main-card" aria-labelledby="health-title">
+        <div class="card-header section-header">
+          <div>
+            <h2 id="health-title" class="card-title">Backend Health</h2>
+            <p class="muted">Confirm the Node.js API is reachable before running the demo.</p>
+          </div>
+          <button id="checkBackendButton" class="btn btn-secondary" type="button">Check Backend</button>
+        </div>
+        <div id="backendStatus" class="status"></div>
+      </section>
+
+      <section class="card accounts-card wide" aria-labelledby="demo-accounts-title">
+        <div class="card-header section-header">
+          <div>
+            <h2 id="demo-accounts-title" class="card-title">Seeded Demo Accounts</h2>
+            <p class="muted">Run <code>npm run seed</code> after deployment to assign these roles and groups.</p>
+          </div>
+        </div>
+        <div class="info-panel">
+          The MVP uses local Hardhat accounts for a repeatable university demo. Admin, professor, and student roles are assigned on-chain by <code>scripts/seedRoles.js</code>.
+        </div>
+        <div id="demoAccountsTable" class="table-wrap"></div>
+      </section>
+
+      <section class="card wide" aria-labelledby="system-status-title">
+        <div class="card-header">
+          <h2 id="system-status-title" class="card-title">Project System Status</h2>
+          <p class="muted">Local demo services used by the MVP.</p>
+        </div>
+        <div class="system-grid">
+          <div class="system-item">
+            <span class="status-pill info">Blockchain</span>
+            <strong>Hardhat Local</strong>
+            <small>RPC http://127.0.0.1:8545, chain 31337</small>
+          </div>
+          <div class="system-item">
+            <span class="status-pill success">Backend API</span>
+            <strong>Express</strong>
+            <small>http://localhost:3000/api</small>
+          </div>
+          <div class="system-item">
+            <span class="status-pill info">Frontend</span>
+            <strong>Vanilla HTML/CSS/JS</strong>
+            <small>Static dashboard pages</small>
+          </div>
+          <div class="system-item">
+            <span class="status-pill warning">Bonus</span>
+            <strong>Telegram Bot</strong>
+            <small>Optional separate backend script</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./js/admin.js"></script>
+  </body>
+</html>
